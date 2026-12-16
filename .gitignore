@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Dataset and large files
+dataset/clips/
+dataset/labels/
+dataset/images/*.png
+dataset/images/*.jpg
+dataset/masks/*.png
+dataset/masks/*.npy
+
+# Model artifacts
+outputs/checkpoints/*.h5
+outputs/checkpoints/*.keras
+outputs/checkpoints/*.joblib
+outputs/predictions/*
+outputs/plots/*
+
+# Uploads
+app/uploads/*
+app/static/results/*
+
+# Submission/build artifacts
+submission/
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keep folder structure
+!dataset/.gitkeep
+!dataset/clips/.gitkeep
+!dataset/labels/.gitkeep
+!dataset/images/.gitkeep
+!dataset/masks/.gitkeep
+!outputs/checkpoints/.gitkeep
+!outputs/plots/.gitkeep
+!outputs/predictions/.gitkeep
+!app/uploads/.gitkeep
+!app/static/results/.gitkeep

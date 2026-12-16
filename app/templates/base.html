@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AI-DL-044 Lane Detection{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">LD</span>
+        <span>AI-DL-044 Lane Detection</span>
+      </a>
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Image</a>
+        <a href="{{ url_for('batch') }}" class="{% if request.endpoint == 'batch' %}active{% endif %}">Batch</a>
+        <a href="{{ url_for('video') }}" class="{% if request.endpoint == 'video' %}active{% endif %}">Video</a>
+        <a href="{{ url_for('metrics_page') }}" class="{% if request.endpoint == 'metrics_page' %}active{% endif %}">Metrics</a>
+        <a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-list">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <p>AI-DL-044 &bull; Road Lane Detection Using Deep Learning (U-Net &amp; Attention U-Net)</p>
+      <div class="footer-links">
+        <a href="{{ url_for('metrics_page') }}">Model Metrics</a>
+        <a href="{{ url_for('about') }}">Project Info</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

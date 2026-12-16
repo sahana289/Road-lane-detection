@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Batch Lane Detection{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">Batch Processing</p>
+  <h1>Batch Image Analysis</h1>
+  <p class="muted">Upload multiple road images and run lane detection on each. Model: <strong>{{ model_name }}</strong></p>
+</section>
+
+<section class="card">
+  <form action="{{ url_for('batch') }}" method="post" enctype="multipart/form-data" class="upload-form">
+    <label class="file-label" for="images">Select images (multiple)</label>
+    <input type="file" id="images" name="images" accept=".png,.jpg,.jpeg,.bmp" multiple required>
+    <button type="submit" class="btn primary" {% if not model_ready %}disabled{% endif %}>Run Batch</button>
+  </form>
+</section>
+
+{% if results %}
+<section class="card">
+  <h2>Results ({{ results|length }})</h2>
+  <div class="batch-grid">
+    {% for r in results %}
+    <div class="batch-item">
+      <img class="result-img" src="{{ url_for('serve_result', filename=r.overlay_image) }}" alt="Overlay for {{ r.filename }}">
+      <div class="batch-meta">
+        <div class="batch-name">{{ r.filename }}</div>
+        <div class="muted">{{ r.curvature_text }}</div>
+        <div class="muted">Direction: {{ r.direction|capitalize }}</div>
+        <div class="muted">{{ r.offset_text }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

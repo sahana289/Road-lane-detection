@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Video Lane Detection{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">Video Processing</p>
+  <h1>Video Lane Detection</h1>
+  <p class="muted">Upload a road video. Each frame is segmented and predictions are smoothed across frames to reduce flicker. Model: <strong>{{ model_name }}</strong></p>
+</section>
+
+<section class="card">
+  <form action="{{ url_for('video') }}" method="post" enctype="multipart/form-data" class="upload-form">
+    <label class="file-label" for="video">Select a video file</label>
+    <input type="file" id="video" name="video" accept=".mp4,.avi,.mov,.mkv" required>
+    <button type="submit" class="btn primary" {% if not model_ready %}disabled{% endif %}>Process Video</button>
+  </form>
+  <p class="muted note">Video processing runs frame-by-frame on the server and may take a few minutes depending on length and hardware.</p>
+</section>
+
+{% if video_result %}
+<section class="card">
+  <h2>Processed Video</h2>
+  <p class="muted">Frames processed: {{ frame_count }} | Elapsed: {{ elapsed }} s | Processing FPS: {{ fps }}</p>
+  <video class="result-video" controls>
+    <source src="{{ url_for('serve_result', filename=video_result) }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="actions">
+    <a class="btn primary" href="{{ url_for('download', filename=video_result) }}">Download Video</a>
+    <a class="btn" href="{{ url_for('video') }}">Process Another</a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

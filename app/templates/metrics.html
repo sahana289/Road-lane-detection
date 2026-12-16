@@ -1,0 +1,84 @@
+﻿{% extends "base.html" %}
+{% block title %}Model Metrics - Lane Detection{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">Evaluation Dashboard</p>
+  <h1>Model Metrics &amp; Plots</h1>
+  <p class="muted">This page shows real evaluation outputs generated from your test-set runs (from <code>outputs/plots/</code>). No metrics are hardcoded.</p>
+  <div class="model-status {% if model_ready %}ok{% else %}warn{% endif %}">
+    <span class="dot"></span>
+    <span>Active model: <strong>{{ model_name }}</strong></span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Metrics Summary</h2>
+  {% if metrics %}
+  <div class="table-wrap">
+    <table class="metrics-table">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Split</th>
+          <th>Samples</th>
+          <th>Dice</th>
+          <th>IoU</th>
+          <th>Precision</th>
+          <th>Recall</th>
+          <th>F1</th>
+          <th>Pixel Acc.</th>
+          <th>ROC AUC</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in metrics %}
+        <tr>
+          <td>{{ m.name }}</td>
+          <td>{{ m.split }}</td>
+          <td class="num">{{ m.num_samples }}</td>
+          <td class="num">{{ '%.4f'|format(m.dice) if m.dice is not none else 'N/A' }}</td>
+          <td class="num">{{ '%.4f'|format(m.iou) if m.iou is not none else 'N/A' }}</td>
+          <td class="num">{{ '%.4f'|format(m.precision) if m.precision is not none else 'N/A' }}</td>
+          <td class="num">{{ '%.4f'|format(m.recall) if m.recall is not none else 'N/A' }}</td>
+          <td class="num">{{ '%.4f'|format(m.f1) if m.f1 is not none else 'N/A' }}</td>
+          <td class="num">{{ '%.4f'|format(m.pixel_accuracy) if m.pixel_accuracy is not none else 'N/A' }}</td>
+          <td class="num">{{ '%.4f'|format(m.roc_auc) if m.roc_auc is not none else 'N/A' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted note">Tip: include these values in your report’s comparison table and explain any gap from target scores (Dice ≥ 0.85, IoU ≥ 0.74) based on your actual training setup.</p>
+  {% else %}
+  <div class="empty-state">
+    No metrics JSON files found yet. Run evaluation first:
+    <br><code>python evaluation/evaluate.py --model outputs/checkpoints/unet_best.keras --split test --name unet</code>
+    <br><code>python evaluation/evaluate.py --model outputs/checkpoints/attention_unet_best.keras --split test --name attention_unet</code>
+    <br><code>python evaluation/compare_models.py</code>
+  </div>
+  {% endif %}
+</section>
+
+<section class="hero compact" style="padding-top:0;">
+  <h2>Generated Plots</h2>
+  <p class="muted">Training curves, confusion matrices, ROC curves, overlays, and error heatmaps.</p>
+</section>
+
+{% if plots %}
+<section class="plot-grid">
+  {% for p in plots %}
+  <div class="card">
+    <h3>{{ p.title }}</h3>
+    <img src="{{ url_for('serve_plot', filename=p.filename) }}" alt="{{ p.title }}">
+    <p class="plot-caption">{{ p.caption }}</p>
+  </div>
+  {% endfor %}
+</section>
+{% else %}
+<section class="card">
+  <div class="empty-state">
+    No plot images found in <code>outputs/plots/</code> yet. Run training/evaluation to generate them.
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,45 @@
+﻿{% extends "base.html" %}
+{% block title %}About - Lane Detection{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">About the Project</p>
+  <h1>AI-DL-044 Road Lane Detection</h1>
+  <p class="lead">A deep learning system for pixel-level lane segmentation, lane geometry estimation, and web-based inference.</p>
+</section>
+
+<section class="card">
+  <h2>What it does</h2>
+  <ul class="bullets">
+    <li><strong>Lane detection:</strong> segments lane markings from road images using U-Net / Attention U-Net.</li>
+    <li><strong>Lane analysis:</strong> fits lane pixels to polynomials to estimate curvature (m), vehicle offset (m), and road direction.</li>
+    <li><strong>Web app:</strong> supports single-image, batch, and video processing via Flask.</li>
+    <li><strong>Metrics dashboard:</strong> displays real evaluation metrics and plots generated in <code>outputs/plots/</code>.</li>
+  </ul>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <h3>Models</h3>
+    <ul class="bullets">
+      <li><strong>U-Net:</strong> encoder-decoder with skip connections for segmentation.</li>
+      <li><strong>Attention U-Net:</strong> adds attention gates to focus on relevant lane features.</li>
+      <li><strong>Loss:</strong> Binary Cross-Entropy + Dice (handles class imbalance).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Evaluation Outputs</h3>
+    <ul class="bullets">
+      <li>Dice, IoU, Precision, Recall, F1, Pixel Accuracy</li>
+      <li>Confusion matrix and ROC/AUC</li>
+      <li>Prediction overlays and error heatmaps</li>
+      <li>Training curves and model comparison chart</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Important assumptions</h2>
+  <p class="muted">Curvature and vehicle offset are estimated using a pixel-to-meter approximation configured in <code>config.py</code>. Accurate real-world measurements require camera calibration and a perspective (bird's-eye) transform. The reported values are approximate and should be documented as such in the report.</p>
+  <p class="muted" style="margin-top:10px;">For the internship submission, use the <strong>actual metrics and plots</strong> produced by your trained models (do not fabricate results).</p>
+</section>
+{% endblock %}

@@ -1,0 +1,71 @@
+﻿{% extends "base.html" %}
+{% block title %}Lane Detection - Image{% endblock %}
+{% block content %}
+<section class="hero-split">
+  <div class="hero-panel">
+    <p class="eyebrow">AI-DL-044 Internship Project</p>
+    <h1>Road Lane Detection</h1>
+    <p class="lead">Detect lane markings at pixel level, then estimate curvature, vehicle offset, and road direction using a U-Net / Attention U-Net segmentation pipeline.</p>
+    <div class="model-status {% if model_ready %}ok{% else %}warn{% endif %}">
+      <span class="dot"></span>
+      <span>Active model: <strong>{{ model_name }}</strong>{% if not model_ready %} — train a model first (see README){% endif %}</span>
+    </div>
+    <div class="pill-row">
+      <span class="pill">U-Net / Attention U-Net</span>
+      <span class="pill">Dice + BCE Loss</span>
+      <span class="pill">Curvature &amp; Offset</span>
+      <span class="pill">Image / Batch / Video</span>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-label">Task</div>
+        <div class="stat-value">Lane Segmentation</div>
+        <div class="stat-sub">Pixel-level road lane mask prediction</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Outputs</div>
+        <div class="stat-value">Mask + Overlay</div>
+        <div class="stat-sub">Visual result with downloadable report</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Geometry</div>
+        <div class="stat-value">Curvature / Offset</div>
+        <div class="stat-sub">Approx. real-world lane analysis</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Dashboard</div>
+        <div class="stat-value">Metrics Page</div>
+        <div class="stat-sub">View plots &amp; evaluation results</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Single Image Analysis</h2>
+  <p class="muted">Upload a road image to generate a lane mask, overlay, and geometry estimates.</p>
+  <form action="{{ url_for('predict_image') }}" method="post" enctype="multipart/form-data" class="upload-form">
+    <label class="file-label" for="image">Select a road image</label>
+    <input type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.bmp" required>
+    <p class="help-text">Supported formats: PNG, JPG, JPEG, BMP. Best results come from highway/road images similar to TuSimple.</p>
+    <button type="submit" class="btn primary" {% if not model_ready %}disabled{% endif %}>Detect Lanes</button>
+  </form>
+</section>
+
+<section class="grid-3">
+  <div class="card small">
+    <h3>1. Segmentation</h3>
+    <p class="muted">The trained U-Net or Attention U-Net predicts a binary lane mask from the input image.</p>
+  </div>
+  <div class="card small">
+    <h3>2. Geometry</h3>
+    <p class="muted">Lane pixels are fitted to curves to estimate road direction and curvature radius (approximate).</p>
+  </div>
+  <div class="card small">
+    <h3>3. Report</h3>
+    <p class="muted">The app shows overlay/mask outputs and provides a downloadable JSON report for each prediction.</p>
+  </div>
+</section>
+{% endblock %}

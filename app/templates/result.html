@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Lane Detection Result{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">Analysis Result</p>
+  <h1>Lane Detection Output</h1>
+  <p class="muted">Model: <strong>{{ model_name }}</strong></p>
+</section>
+
+<section class="results-grid">
+  <div class="card">
+    <h3>Original Image</h3>
+    <img class="result-img" src="{{ url_for('serve_result', filename=original_image) }}" alt="Original image">
+  </div>
+  <div class="card">
+    <h3>Lane Overlay</h3>
+    <img class="result-img" src="{{ url_for('serve_result', filename=overlay_image) }}" alt="Lane overlay">
+  </div>
+  <div class="card">
+    <h3>Predicted Mask</h3>
+    <img class="result-img" src="{{ url_for('serve_result', filename=mask_image) }}" alt="Predicted mask">
+  </div>
+</section>
+
+<section class="card">
+  <h2>Lane Analysis</h2>
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-label">Curvature</div>
+      <div class="metric-value">{{ curvature_text }}</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Direction</div>
+      <div class="metric-value">{{ direction|capitalize }}</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Vehicle Offset</div>
+      <div class="metric-value">{{ offset_text }}</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Offset Confidence</div>
+      <div class="metric-value">{{ offset_confidence|capitalize }}</div>
+    </div>
+  </div>
+  <p class="muted note">Note: curvature and offset are approximate estimates based on pixel-to-meter assumptions (see <code>config.py</code>). For real-world use, camera calibration and a perspective transform are required.</p>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('serve_result', filename=overlay_image) }}" download>Download Overlay</a>
+    <a class="btn" href="{{ url_for('serve_result', filename=mask_image) }}" download>Download Mask</a>
+    {% if report_file %}<a class="btn" href="{{ url_for('download', filename=report_file) }}">Download Report (JSON)</a>{% endif %}
+    <a class="btn primary" href="{{ url_for('index') }}">Analyze Another</a>
+  </div>
+</section>
+{% endblock %}
